@@ -215,6 +215,12 @@ func (pb PrimaryBuilderFactory) primaryBuilderInvocation(config Config) bootstra
 
 	commonArgs = append(commonArgs, "-l", filepath.Join(pb.config.FileListDir(), "Android.bp.list"))
 	invocationEnv := make(map[string]string)
+	if gogc := os.Getenv("GOGC"); gogc != "" {
+		invocationEnv["GOGC"] = gogc
+	}
+	if gomemlimit := os.Getenv("GOMEMLIMIT"); gomemlimit != "" {
+		invocationEnv["GOMEMLIMIT"] = gomemlimit
+	}
 	if pb.debugPort != "" {
 		//debug mode
 		commonArgs = append(commonArgs, "--delve_listen", pb.debugPort,

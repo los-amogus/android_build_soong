@@ -1574,7 +1574,14 @@ func (c *configImpl) GetSourceRootDirs() []string {
 }
 
 func (c *configImpl) SetSourceRootDirs(i []string) {
-	c.sourceRootDirs = i
+	dirs := append([]string(nil), i...)
+	slices.SortFunc(dirs, func(a, b string) int {
+		if len(a) != len(b) {
+			return len(a) - len(b)
+		}
+		return strings.Compare(a, b)
+	})
+	c.sourceRootDirs = dirs
 }
 
 func (c *configImpl) GetLogsPrefix() string {

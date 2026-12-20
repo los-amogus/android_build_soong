@@ -24,6 +24,7 @@ import (
 	"path/filepath"
 	"reflect"
 	"runtime"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
@@ -1810,7 +1811,14 @@ func (c *config) ExportedNamespaces() []string {
 }
 
 func (c *config) SourceRootDirs() []string {
-	return c.productVariables.SourceRootDirs
+	dirs := append([]string(nil), c.productVariables.SourceRootDirs...)
+	sort.Slice(dirs, func(i, j int) bool {
+		if len(dirs[i]) != len(dirs[j]) {
+			return len(dirs[i]) < len(dirs[j])
+		}
+		return dirs[i] < dirs[j]
+	})
+	return dirs
 }
 
 func (c *config) HostStaticBinaries() bool {

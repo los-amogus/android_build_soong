@@ -108,7 +108,6 @@ func newContext(configuration android.Config) *android.Context {
 	ctx := android.NewContext(configuration)
 	ctx.SetNameInterface(newNameResolver(configuration))
 	ctx.SetAllowMissingDependencies(configuration.AllowMissingDependencies())
-	ctx.AddSourceRootDirs(configuration.SourceRootDirs()...)
 	return ctx
 }
 
